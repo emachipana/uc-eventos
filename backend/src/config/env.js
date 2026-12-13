@@ -1,7 +1,7 @@
 import 'dotenv/config';
 
 const parseOrigins = (rawOrigins) =>
-  (rawOrigins || 'http://localhost:5173')
+  (rawOrigins || 'http://localhost:3000')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
