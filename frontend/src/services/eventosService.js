@@ -19,6 +19,16 @@ export const eventosService = {
     return data;
   },
 
+  async create(payload) {
+    const { data } = await api.post('/eventos', payload);
+    return data;
+  },
+
+  async update(id, payload) {
+    const { data } = await api.put(`/eventos/${id}`, payload);
+    return data;
+  },
+
   async remove(id) {
     const { data } = await api.delete(`/eventos/${id}`);
     return data;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Alert,
   Button,
@@ -114,6 +114,7 @@ const SuccessAlert = styled(Alert)`
 `;
 
 export function AdminEventsPage() {
+  const location = useLocation();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedType, setSelectedType] = useState('');
   const debouncedSearch = useDebounce(searchTerm, 400);
@@ -121,7 +122,9 @@ export function AdminEventsPage() {
   const [events, setEvents] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
-  const [successMessage, setSuccessMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState(
+    () => location.state?.successMessage || ''
+  );
 
   const [eventToDelete, setEventToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);

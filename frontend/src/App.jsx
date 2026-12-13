@@ -5,6 +5,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { getHomeRouteByRole, useAuth } from './context/AuthContext';
 import { AdminEventsPage } from './pages/AdminEventsPage';
 import { EventDetailPage } from './pages/EventDetailPage';
+import { EventFormPage } from './pages/EventFormPage';
 import { EventsCatalogPage } from './pages/EventsCatalogPage';
 import { LoginPage } from './pages/LoginPage';
 import { MyEventsPage } from './pages/MyEventsPage';
@@ -42,14 +43,8 @@ function App() {
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
         <Route element={<Layout />}>
           <Route path="/admin/eventos" element={<AdminEventsPage />} />
-          <Route
-            path="/admin/eventos/nuevo"
-            element={<PlaceholderPage title="Admin · Registrar evento" />}
-          />
-          <Route
-            path="/admin/eventos/:id/editar"
-            element={<PlaceholderPage title="Admin · Actualizar evento" />}
-          />
+          <Route path="/admin/eventos/nuevo" element={<EventFormPage />} />
+          <Route path="/admin/eventos/:id/editar" element={<EventFormPage />} />
           <Route
             path="/admin/eventos/:id"
             element={<PlaceholderPage title="Admin · Detalle del evento e inscritos" />}
