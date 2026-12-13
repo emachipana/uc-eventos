@@ -5,6 +5,7 @@ import App from '../../App';
 import { AuthProvider } from '../../context/AuthContext';
 import { TOKEN_KEY } from '../../services/api';
 import { authService } from '../../services/authService';
+import { eventosService } from '../../services/eventosService';
 import { theme } from '../../theme/theme';
 
 jest.mock('../../config/env', () => ({
@@ -15,6 +16,13 @@ jest.mock('../../services/authService', () => ({
   authService: {
     login: jest.fn(),
     me: jest.fn(),
+  },
+}));
+
+jest.mock('../../services/eventosService', () => ({
+  eventosService: {
+    list: jest.fn(),
+    getById: jest.fn(),
   },
 }));
 
@@ -44,6 +52,7 @@ describe('ProtectedRoute, Layout y cierre de sesión', () => {
 
   it('rehidrata la sesión con /auth/me y bloquea rutas de admin para PARTICIPANTE', async () => {
     localStorage.setItem(TOKEN_KEY, 'token-part');
+    eventosService.list.mockResolvedValue([]);
     authService.me.mockResolvedValue({
       id: 2,
       nombre: 'Ana Torres',
@@ -54,7 +63,7 @@ describe('ProtectedRoute, Layout y cierre de sesión', () => {
     renderAppAt('/admin/eventos');
 
     expect(
-      await screen.findByRole('heading', { name: 'Usuario · Catálogo de eventos' })
+      await screen.findByRole('heading', { name: 'Eventos disponibles' })
     ).toBeInTheDocument();
     expect(screen.getByText('Participante')).toBeInTheDocument();
     expect(screen.getByText('Ana Torres')).toBeInTheDocument();
@@ -67,6 +76,7 @@ describe('ProtectedRoute, Layout y cierre de sesión', () => {
 
   it('muestra barra de navegación de ADMIN, redirige rol incorrecto y cierra sesión', async () => {
     localStorage.setItem(TOKEN_KEY, 'token-admin');
+    eventosService.list.mockResolvedValue([]);
     authService.me.mockResolvedValue({
       id: 1,
       nombre: 'Administrador General',
@@ -77,7 +87,7 @@ describe('ProtectedRoute, Layout y cierre de sesión', () => {
     renderAppAt('/eventos');
 
     expect(
-      await screen.findByRole('heading', { name: 'Admin · Eventos' })
+      await screen.findByRole('heading', { name: 'Eventos' })
     ).toBeInTheDocument();
     expect(screen.getByText('Administrador')).toBeInTheDocument();
     expect(screen.getByText('Administrador General')).toBeInTheDocument();

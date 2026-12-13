@@ -3,7 +3,11 @@ import { Layout } from './components/Layout';
 import { Loading } from './components/Loading';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { getHomeRouteByRole, useAuth } from './context/AuthContext';
+import { AdminEventsPage } from './pages/AdminEventsPage';
+import { EventDetailPage } from './pages/EventDetailPage';
+import { EventsCatalogPage } from './pages/EventsCatalogPage';
 import { LoginPage } from './pages/LoginPage';
+import { MyEventsPage } from './pages/MyEventsPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 function HomeRedirect() {
@@ -28,28 +32,16 @@ function App() {
       {/* Rutas de Participante */}
       <Route element={<ProtectedRoute allowedRoles={['PARTICIPANTE']} />}>
         <Route element={<Layout />}>
-          <Route
-            path="/eventos"
-            element={<PlaceholderPage title="Usuario · Catálogo de eventos" />}
-          />
-          <Route
-            path="/eventos/:id"
-            element={<PlaceholderPage title="Usuario · Detalle e inscripción" />}
-          />
-          <Route
-            path="/mis-eventos"
-            element={<PlaceholderPage title="Usuario · Mis eventos" />}
-          />
+          <Route path="/eventos" element={<EventsCatalogPage />} />
+          <Route path="/eventos/:id" element={<EventDetailPage />} />
+          <Route path="/mis-eventos" element={<MyEventsPage />} />
         </Route>
       </Route>
 
       {/* Rutas de Administrador */}
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
         <Route element={<Layout />}>
-          <Route
-            path="/admin/eventos"
-            element={<PlaceholderPage title="Admin · Eventos" />}
-          />
+          <Route path="/admin/eventos" element={<AdminEventsPage />} />
           <Route
             path="/admin/eventos/nuevo"
             element={<PlaceholderPage title="Admin · Registrar evento" />}
