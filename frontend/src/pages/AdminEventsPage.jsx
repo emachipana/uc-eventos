@@ -6,13 +6,9 @@ import {
   Button,
   Card,
   Input,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  ModalHeader,
-  Spinner,
   Table,
 } from 'reactstrap';
+import { ConfirmDeleteModal } from '../components/ConfirmDeleteModal';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { EventTypeChip } from '../components/EventTypeChip';
@@ -313,45 +309,13 @@ export function AdminEventsPage() {
         </TableCard>
       )}
 
-      <Modal
+      <ConfirmDeleteModal
         isOpen={Boolean(eventToDelete)}
-        toggle={() => !isDeleting && setEventToDelete(null)}
-        centered
-      >
-        <ModalHeader toggle={() => !isDeleting && setEventToDelete(null)}>
-          Confirmar eliminación
-        </ModalHeader>
-        <ModalBody>
-          ¿Estás seguro de que deseas eliminar el evento{' '}
-          <strong>{eventToDelete?.nombre}</strong>? Esta acción no se puede
-          deshacer.
-        </ModalBody>
-        <ModalFooter>
-          <Button
-            outline
-            type="button"
-            disabled={isDeleting}
-            onClick={() => setEventToDelete(null)}
-          >
-            Cancelar
-          </Button>
-          <Button
-            color="danger"
-            type="button"
-            disabled={isDeleting}
-            onClick={handleConfirmDelete}
-          >
-            {isDeleting ? (
-              <>
-                <Spinner size="sm" aria-hidden="true" />
-                <span>Eliminando...</span>
-              </>
-            ) : (
-              'Confirmar eliminación'
-            )}
-          </Button>
-        </ModalFooter>
-      </Modal>
+        eventName={eventToDelete?.nombre}
+        isDeleting={isDeleting}
+        onCancel={() => setEventToDelete(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </section>
   );
 }

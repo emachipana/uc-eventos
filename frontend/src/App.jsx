@@ -3,13 +3,15 @@ import { Layout } from './components/Layout';
 import { Loading } from './components/Loading';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { getHomeRouteByRole, useAuth } from './context/AuthContext';
+import { AdminEnrollPage } from './pages/AdminEnrollPage';
+import { AdminEventDetailPage } from './pages/AdminEventDetailPage';
 import { AdminEventsPage } from './pages/AdminEventsPage';
+import { AdminParticipantsPage } from './pages/AdminParticipantsPage';
 import { EventDetailPage } from './pages/EventDetailPage';
 import { EventFormPage } from './pages/EventFormPage';
 import { EventsCatalogPage } from './pages/EventsCatalogPage';
 import { LoginPage } from './pages/LoginPage';
 import { MyEventsPage } from './pages/MyEventsPage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 
 function HomeRedirect() {
   const { user, isLoading } = useAuth();
@@ -45,20 +47,12 @@ function App() {
           <Route path="/admin/eventos" element={<AdminEventsPage />} />
           <Route path="/admin/eventos/nuevo" element={<EventFormPage />} />
           <Route path="/admin/eventos/:id/editar" element={<EventFormPage />} />
-          <Route
-            path="/admin/eventos/:id"
-            element={<PlaceholderPage title="Admin · Detalle del evento e inscritos" />}
-          />
+          <Route path="/admin/eventos/:id" element={<AdminEventDetailPage />} />
           <Route
             path="/admin/participantes"
-            element={<PlaceholderPage title="Admin · Participantes" />}
+            element={<AdminParticipantsPage />}
           />
-          <Route
-            path="/admin/inscribir"
-            element={
-              <PlaceholderPage title="Admin · Inscribir participante en evento" />
-            }
-          />
+          <Route path="/admin/inscribir" element={<AdminEnrollPage />} />
         </Route>
       </Route>
 

@@ -19,6 +19,11 @@ export const eventosService = {
     return data;
   },
 
+  async getEnrolled(id) {
+    const { data } = await api.get(`/eventos/${id}/inscritos`);
+    return data;
+  },
+
   async create(payload) {
     const { data } = await api.post('/eventos', payload);
     return data;
