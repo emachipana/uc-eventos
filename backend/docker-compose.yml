@@ -15,7 +15,7 @@ services:
       retries: 10
 
   backend:
-    build: ./backend
+    build: .
     restart: unless-stopped
     depends_on:
       db:
@@ -29,15 +29,6 @@ services:
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
       SEED_ON_START: ${SEED_ON_START:-true}
-
-  # frontend:
-  #   build: ./frontend
-  #   restart: unless-stopped
-  #   depends_on:
-  #     - backend
-  #   ports:
-  #     - "5173:5173"
-  #     # O "8080:80" si se sirve con Nginx en producción
 
 volumes:
   postgres_data:
